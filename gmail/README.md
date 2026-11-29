@@ -33,4 +33,4 @@ The mailboxes are googleoauth's accounts, read through the kernel's cross-pack r
 ## Not yet
 
 The Gmail API, IMAP and submission (they need TLS on a line-protocol pack), composing and replying, labels, search, and
-other providers' domains (Workspace): later cards of twin-world architecture, "Moves no API call makes". Gmail's dot-insensitive addresses are not modelled.
+other providers' domains (Workspace): later cards of . Gmail's dot-insensitive addresses are not modelled.

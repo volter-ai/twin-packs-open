@@ -175,7 +175,7 @@ export async function handOn(ctx: HandlerContext, e: Row): Promise<Reply[]> {
 export const SESSION_COOKIE = 'resend_session';
 
 /** A team, as the sign-up makes it: an id Resend mints, the team's identity every person, domain, key and email of it
- *  is bound to, and its label (the organization's name, which another team may share: twin-world architecture, "Explicit application API endpoint and credential bindings"). */
+ *  is bound to, and its label (the organization's name, which another team may share). */
 export const TEAM = '_team';
 
 /** The team of the person signed in to the dashboard, by its id, or undefined. */

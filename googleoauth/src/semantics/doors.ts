@@ -88,7 +88,7 @@ export async function worldCredentials(ctx: HandlerContext): Promise<Response> {
     const organization = await ctx.organization();
     const memberEmail = organization.members[0]!.toLowerCase();
     // the person who consents is the organization's owner, its first member: their own Google account where they made
-    // one (a World that declares them: twin-world architecture, "Explicit application API endpoint and credential bindings"), else one made for them under the sub their sign-up would have
+    // one (a World that declares them), else one made for them under the sub their sign-up would have
     const owner = personOf(ctx, memberEmail);
     const owned = typeof owner?.sub === 'string' ? accountBySub(ctx, owner.sub) : undefined;
     const memberSub = owned ? String(owned.id) : await accountSub(ctx, memberEmail);

@@ -34,7 +34,7 @@ export async function keys(ctx: HandlerContext): Promise<Response> {
  *  domain grants, made the first time the runtime asks and the same at every boot after. */
 export async function appCredentials(ctx: HandlerContext): Promise<Response> {
   // the organization's team is the one its owner (its first member) opened at Resend's sign-up (a World that declares
-  // it: twin-world architecture, "Explicit application API endpoint and credential bindings"), so the key lands in their team and resend.dev sends to them; only where none did is one made here
+  // it), so the key lands in their team and resend.dev sends to them; only where none did is one made here
   const opened = async () => { const member = (await ctx.organization()).members[0]; return member === undefined ? undefined : personOf(ctx, member); };
   const team = await ctx.tenant(TEAM, async org => {
     const person = await opened();
