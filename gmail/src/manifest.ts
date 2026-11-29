@@ -1,10 +1,10 @@
-// Gmail's manifest (ADR 0032 §4): the mail half of a Google account. A message sent to an address at gmail.com reaches
+// Gmail's manifest: the mail half of a Google account. A message sent to an address at gmail.com reaches
 // Gmail's receiving server (gmail.com's MX) over SMTP, which accepts it for an account Google holds and refuses it for
 // any other; the person reads it in Gmail's webmail at mail.google.com, signed in to Google.
 //
 // THE SURFACE is generated (./generated/surface.gen.json): RFC 5321's command-reply table, the receiving server's, served
 // on the pack's SMTP side port. The front (./semantics/around.ts) runs each command a connection's byte-stream door
-// (../stream.ts) hands it. The Gmail API, IMAP and submission are later cards (ADR 0032, Staging).
+// (../stream.ts) hands it. The Gmail API, IMAP and submission are not served.
 //
 // THE STATE is each mailbox's messages (`message`: its mailbox, its envelope, its bytes and what they parse to). The
 // mailboxes are Google's accounts: googleoauth owns them and Google's sign-in, and this pack reads them through the
@@ -13,7 +13,7 @@
 // (`_web_session`, keyed `websession:<the SID cookie>`).
 //
 // THE ADDRESSING is a static vendor fact: the descriptor's host rules name gmail.com, and its side port's scheme is
-// `smtp`, so the kernel's `ctx.mail` hands a gmail.com recipient's mail here (world-core smtp.ts, ADR 0032 §3).
+// `smtp`, so the kernel's `ctx.mail` hands a gmail.com recipient's mail here (world-core smtp.ts, twin-world architecture, "Moves no API call makes").
 import type { DerivedManifest } from '@volter/world-core';
 import { states } from './semantics/states.ts';
 
@@ -71,7 +71,7 @@ export const manifest: DerivedManifest = {
     endpointEnvNone: 'no application reads Gmail by a base URL: mail reaches it from the World\'s senders (ctx.mail), and a person opens its webmail',
     // a gmail.com address is a Google account, made at Google's own sign-up (googleoauth's accounts.google.com/signup,
     // which leaves the person signed in): the door the World's generated seed calls for each declared person whose
-    // address this pack's mail domain is (ADR 0033 §3)
+    // address this pack's mail domain is (twin-world architecture, "Scenarios")
     seed: { signUp: 'https://accounts.google.com/signup' },
     sidePorts: [{ name: 'smtp', option: 'smtpPort', flag: '--smtp-port', scheme: 'smtp', note: "Gmail's receiving SMTP server (gmail-smtp-in.l.google.com), without TLS: mail for gmail.com's accounts, handed on by the World's senders through ctx.mail" }],
   },

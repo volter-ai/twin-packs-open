@@ -34,7 +34,7 @@ export async function keys(ctx: HandlerContext): Promise<Response> {
  *  domain grants, made the first time the runtime asks and the same at every boot after. */
 export async function appCredentials(ctx: HandlerContext): Promise<Response> {
   // the organization's team is the one its owner (its first member) opened at Resend's sign-up (a World that declares
-  // it: ADR 0033 §6), so the key lands in their team and resend.dev sends to them; only where none did is one made here
+  // it), so the key lands in their team and resend.dev sends to them; only where none did is one made here
   const opened = async () => { const member = (await ctx.organization()).members[0]; return member === undefined ? undefined : personOf(ctx, member); };
   const team = await ctx.tenant(TEAM, async org => {
     const person = await opened();
@@ -80,7 +80,7 @@ export async function webhooks(ctx: HandlerContext): Promise<Response> {
 /** POST /_twin/dns {name, type, value}: a record the domain's owner sets at their DNS host (the one stand-in a World's
  *  seed calls, its `domain.record` door, until a DNS host has a twin). */
 export async function dns(ctx: HandlerContext): Promise<Response> {
-  // a JSON body, or the form a person's browser posts (the World's generated seed: ADR 0033 §3, `domain.record`)
+  // a JSON body, or the form a person's browser posts (the World's generated seed: twin-world architecture, "Scenarios", `domain.record`)
   const b = Object.keys(bodyOf(ctx)).length ? bodyOf(ctx) : Object.fromEntries(new URLSearchParams(ctx.text ?? '')) as Row;
   if (typeof b.name !== 'string' || typeof b.type !== 'string' || typeof b.value !== 'string') return bad('a name, a type and a value are required');
   const name = b.name.toLowerCase().replace(/\.$/, '');

@@ -23,7 +23,7 @@ The World clock starts 2026-01-01.
 
 The partners, clients and staff Kadewerk mails are addressed at Resend's testing domain, each by a label
 (`delivered+<name>@resend.dev`), which Resend delivers without a mailbox provider; the life runs on Resend alone. An
-address at a domain no twin in the World receives is refused there (twin-world ADR 0032).
+address at a domain no twin in the World receives is refused there (twin-world architecture, "Moves no API call makes").
 
 ## People and programs
 

@@ -18,7 +18,7 @@
 // the sender domains it accepts, the domains it relays to without them, its size limit), set through the World's door
 // as an operator sets Postfix's; and each message it accepted (`message`: its envelope, its size and each recipient's
 // reply), kept as a queue keeps it. Its bytes are not kept: once DATA completes the relay hands them to each recipient's
-// mailbox provider through the kernel's `ctx.mail` (ADR 0032 §3), where the person reads them.
+// mailbox provider through the kernel's `ctx.mail` (twin-world architecture, "Moves no API call makes"), where the person reads them.
 import type { DerivedManifest } from '@volter/world-core';
 import { states } from './semantics/states.ts';
 
@@ -66,7 +66,7 @@ export const manifest: DerivedManifest = {
     endpointEnv: {
       name: 'SMTP_HOST',
       templates: { SMTP_HOST: '${host}', SMTP_PORT: '${port}', EMAIL_SERVER_HOST: '${host}', EMAIL_SERVER_PORT: '${port}', EMAIL_SERVER: 'smtp://${host}:${port}' },
-      note: "nodemailer's SMTP_HOST/SMTP_PORT, Cal.com's EMAIL_SERVER_HOST/EMAIL_SERVER_PORT and NextAuth's EMAIL_SERVER, pointed at the relay's listener; it hands each message on to the recipient's mailbox provider (twin-world ADR 0032)",
+      note: "nodemailer's SMTP_HOST/SMTP_PORT, Cal.com's EMAIL_SERVER_HOST/EMAIL_SERVER_PORT and NextAuth's EMAIL_SERVER, pointed at the relay's listener; it hands each message on to the recipient's mailbox provider (twin-world architecture, Moves no API call makes)",
     },
     // the relay's policy door, as its operator configures Postfix, on its own HTTP listener beside the SMTP one
     sidePorts: [{ name: 'policy', option: 'policyPort', flag: '--policy-port', path: '/_twin/relay', note: "the relay's policy door (POST /_twin/relay), where its operator sets its hostname, credentials, domains and size limit" }],

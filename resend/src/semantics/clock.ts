@@ -1,5 +1,5 @@
 // Resend's own moves as the World clock passes (docs/contributing/architecture.md, clock.ts):
-// - a sent email was handed to its recipients' mailbox providers when it was sent (shared.ts handOn, ADR 0032 §3); five
+// - a sent email was handed to its recipients' mailbox providers when it was sent (shared.ts handOn); five
 //   seconds after, each recipient's reply decides that recipient's event: a 2xx email.delivered, a 5xx (an address with
 //   no account, a domain no twin in the World receives; Resend's bounced@resend.dev always refuses) email.bounced, a 4xx
 //   (one whose connection could not be opened) email.delivery_delayed, several from one send. The email's state moves
@@ -54,8 +54,7 @@ export async function clock(ctx: HandlerContext): Promise<void> {
     const refusing = of('bounced'), delayed = of('delayed'), delivered = of('delivered');
     const state = delayed.length ? 'delivery_delayed' : refusing.length && !delivered.length ? 'bounced' : 'delivered';
     // Each recipient class is announced once, the one that moves the state last. Resend's complained@resend.dev testing
-    // address (each label, in To, Cc or Bcc) is delivered and then marks the email as spam, as a recipient does (ADR 0032
-    // §3): each delivered one complains right after the delivery announcement, whatever another recipient's reply. On a
+    // address (each label, in To, Cc or Bcc) is delivered and then marks the email as spam, as a recipient does: each delivered one complains right after the delivery announcement, whatever another recipient's reply. On a
     // delivered email the last complaint moves the state; beside a delayed recipient the complaints come before the
     // delay that moves it. Either way the event that moves the email's state is the latest.
     const complaining = delivered.filter((to) => testingAddress(to) === 'complained');

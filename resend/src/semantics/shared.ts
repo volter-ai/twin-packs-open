@@ -53,14 +53,14 @@ export const sendingDomain = (ctx: Pick<HandlerContext, 'rowsRaw'>, team: string
   ctx.rowsRaw(DOMAIN).find((d) => d._team === team && d.name === domainOf(from) && d.status === 'verified' && d.deleted !== true);
 
 /** One of Resend's testing addresses (`delivered@`, `bounced@` or `complained@resend.dev`, each with an optional
- *  `+label`), by the outcome it simulates, else undefined (ADR 0032 §3). */
+ *  `+label`), by the outcome it simulates, else undefined. */
 // source: https://resend.com/docs/dashboard/emails/send-test-emails "delivered@resend.dev"
 export const testingAddress = (address: unknown): 'delivered' | 'bounced' | 'complained' | undefined =>
   /^(delivered|bounced|complained)(\+[^@\s]+)?@resend\.dev$/.exec(addressOf(address))?.[1] as 'delivered' | 'bounced' | 'complained' | undefined;
 
 /** Whether a send's sender may send to its delivery recipients (To, Cc and Bcc): from the team's verified domain, or
  *  from Resend's testing domain to the team's own address or Resend's testing addresses, which any account may send to
- *  (ADR 0032 §3). */
+ * . */
 // source: https://resend.com/docs/api-reference/errors "Please, add and verify your domain."
 export function senderRefusal(ctx: Pick<HandlerContext, 'rowsRaw'>, team: string, from: unknown, recipients: string[]): Response | undefined {
   const domain = domainOf(from);
@@ -125,7 +125,7 @@ export async function keepAttachments(ctx: HandlerContext, email: string, input:
 /** A recipient's reply, as the server of their domain answered Resend's hand-off (ctx.mail). */
 export type Reply = { to: string; code: number; reply: string };
 
-/** What a reply makes of the email for that recipient (ADR 0032 §3), the one reading every send takes (a single send,
+/** What a reply makes of the email for that recipient, the one reading every send takes (a single send,
  *  each email of a batch, a released scheduled send): `2xx` delivered, `5xx` a permanent refusal (bounced), and any other
  *  reply, a `4xx` among them, temporary (RFC 5321 §4.2.1 "transient negative completion"), which leaves it undelivered
  *  (delayed). The twin retries nothing. */
@@ -154,7 +154,7 @@ async function outbound(ctx: HandlerContext, e: Row): Promise<string> {
   return rawMessage(headers, typeof e.text === 'string' ? e.text : null, typeof e.html === 'string' ? e.html : null, files, (await ctx.secret(`resend-outbound:${String(e.id)}`)).replace(/[^A-Za-z0-9]/g, '').slice(0, 24));
 }
 
-/** A sent email handed to each recipient's mailbox provider (ADR 0032 §3): its message, over SMTP through the kernel's
+/** A sent email handed to each recipient's mailbox provider: its message, over SMTP through the kernel's
  *  ctx.mail, to the World's twin that receives each recipient's domain; every recipient's reply, which the clock turns
  *  into `delivered`, `bounced` or `delivery_delayed` by `outcome` (./clock.ts). Resend's testing addresses at resend.dev are its own: `bounced@` refuses,
  *  `complained@` is delivered and then complains (./clock.ts), any other accepts. */
@@ -175,7 +175,7 @@ export async function handOn(ctx: HandlerContext, e: Row): Promise<Reply[]> {
 export const SESSION_COOKIE = 'resend_session';
 
 /** A team, as the sign-up makes it: an id Resend mints, the team's identity every person, domain, key and email of it
- *  is bound to, and its label (the organization's name, which another team may share: ADR 0033 §6). */
+ *  is bound to, and its label (the organization's name, which another team may share). */
 export const TEAM = '_team';
 
 /** The team of the person signed in to the dashboard, by its id, or undefined. */

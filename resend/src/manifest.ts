@@ -76,7 +76,7 @@ export const manifest: DerivedManifest = {
     source: 'https://resend.com/docs/api-reference/emails/retrieve-received-email',
   }, {
     // the sign-up (screens/signup.tsx): a person opens their organization's Resend account, its team, and is signed in;
-    // the act a World's generated seed performs for an organization's declared account (ADR 0033, the descriptor's seed)
+    // the act a World's generated seed performs for an organization's declared account (twin-world architecture, "Scenarios", the descriptor's seed)
     id: 'signup', kind: 'flow', host: 'resend.com', path: '/signup',
     demand: "a World's organization owner opens its Resend account (Dub's), whose team the deployment's key lands in", status: 'done',
     controls: ['First name', 'Last name', 'Email', 'Password', 'Team name', 'Create account'], source: 'https://resend.com/docs/dashboard/settings/team',
@@ -152,7 +152,7 @@ export const manifest: DerivedManifest = {
     description: 'Resend email API twin — emails sent singly and in batches and their lifecycle, sending domains verified against their DNS, received emails, and svix-signed webhooks; keys and endpoints made on the dashboard.',
     adoption: { pypi: ['resend'], sdks: ['resend'], envStems: ['RESEND', 'NEXTPRIVATERESEND'] },
     hosts: [{ host: 'api.resend.com' }, { host: 'inbound-cdn.resend.com' }, { host: 'resend.com', pathPattern: '^/(?:emails|domains|signup|login)(?:/|$)' }],
-    // the World's generated seed (ADR 0033 §3): an organization's owner signs up for its account at resend.com, adds its
+    // the World's generated seed (twin-world architecture, "Scenarios"): an organization's owner signs up for its account at resend.com, adds its
     // domain on the Domains page, sets its records at its DNS host (the one stand-in, at api.resend.com) and verifies it,
     // which Resend settles ten minutes later on the World clock (./semantics/clock.ts)
     seed: { signUp: 'https://resend.com/signup', domain: { add: 'https://resend.com/domains', record: 'https://api.resend.com/_twin/dns', verify: 'https://resend.com/domains/verify', settles: '10m' } },

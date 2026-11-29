@@ -24,7 +24,7 @@ export const manifest: DerivedManifest = {
     controls: ['Choose an account', 'Continue'], source: 'https://developers.google.com/identity/protocols/oauth2/web-server',
   }, {
     // Google's sign-up (screens/signup.ts): a person makes their Google account and is signed in, the act a World's
-    // generated seed performs for each declared person whose address Google hosts (ADR 0033, the descriptor's `seed`)
+    // generated seed performs for each declared person whose address Google hosts (twin-world architecture, "Scenarios", the descriptor's `seed`)
     id: 'signup', kind: 'flow', host: 'accounts.google.com', path: '/signup',
     demand: "a World's people make their Google accounts (their gmail.com mailboxes) and stay signed in", status: 'done',
     controls: ['First name', 'Last name (optional)', 'Email', 'Password', 'Next'], source: 'https://support.google.com/accounts/answer/27441',
@@ -75,7 +75,7 @@ export const manifest: DerivedManifest = {
     ],
     endpointEnvNone: 'Google\'s OAuth libraries read no base-URL variable: the endpoints are the discovery document\'s, claimed by the host rules.',
     // the World's generated seed signs each declared person up for their Google account at Google's own sign-up page
-    // (ADR 0033 §3; screens/signup.ts), which leaves their browser signed in
+    // (twin-world architecture, "Scenarios"; screens/signup.ts), which leaves their browser signed in
     seed: { signUp: 'https://accounts.google.com/signup' },
     // the World's service account, whose key file Google's client libraries read (google-auth-library's application default
     // credentials), and the application's OAuth client with the World's person, who signs in on the account chooser and
