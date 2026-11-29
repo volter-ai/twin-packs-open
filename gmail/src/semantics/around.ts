@@ -5,7 +5,7 @@
 //
 // The server takes mail from any sender, as an MX does, and refuses a recipient it does not hold: an address at another
 // domain (it relays for no one) or a gmail.com address that is no Google account (550 5.1.1). It asks no authentication
-// and has no certificate here, so it advertises neither AUTH nor STARTTLS (ADR 0032 §4).
+// and has no certificate here, so it advertises neither AUTH nor STARTTLS (twin-world architecture, "Moves no API call makes").
 import { smtpServer, type HandlerContext } from '@volter/world-core';
 import {
   accountOf, BRIDGE, BYE, deliver, GO_AHEAD, GREETING, HOST, MAIL_DOMAIN, MAX_SIZE, NO_ACCOUNT, NO_TLS, NOT_OURS, OK, OK_MAIL, OK_RCPT,

@@ -1,7 +1,7 @@
 // Resend's sign-up (resend.com/signup): a person opens their account, its team (an id Resend mints, labelled for their
 // organization or for them), and is signed in. The person is the kernel's (`recordPerson`, the password kept as its hash)
 // with the team they lead; the session is the dashboard's cookie (semantics/shared.ts SESSION_COOKIE). A World's generated seed opens an
-// organization's declared account here (ADR 0033 §3: `email`, `password`, `given_name?`, `family_name?`,
+// organization's declared account here (twin-world architecture, "Scenarios": `email`, `password`, `given_name?`, `family_name?`,
 // `organization?`), and the deployment's key then lands in that team (semantics/doors.ts appCredentials).
 //
 //   GET  /signup   "Create a Resend account": First name, Last name, Email, Password, Team name, Create account
@@ -44,7 +44,7 @@ export async function screen(ctx: HandlerContext): Promise<Response> {
   if ((fields.password ?? '').length < 8) return form(fields, 'Your password must be at least 8 characters.', 400);
   const given = (fields.given_name ?? '').trim();
   const family = (fields.family_name ?? '').trim();
-  // the team is its own: an id Resend mints, labelled for the organization (labels may repeat, ADR 0033 §6)
+  // the team is its own: an id Resend mints, labelled for the organization (labels may repeat, twin-world architecture, "Explicit application API endpoint and credential bindings")
   const label = (fields.organization ?? '').trim() || given || email.slice(0, email.indexOf('@'));
   const team = ctx.mint(TEAM);
   await ctx.record(TEAM, { name: label }, team);

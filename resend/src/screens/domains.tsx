@@ -1,6 +1,6 @@
 // Resend's Domains page (resend.com/domains): the signed-in member's team's domains, Add Domain, and each domain's records
 // to set at its DNS host with its verification. Adding and verifying are the API's own acts (semantics/shared.ts
-// createDomain, verifyDomain) for the member's team. A World's generated seed calls them here (ADR 0033 §3,
+// createDomain, verifyDomain) for the member's team. A World's generated seed calls them here (twin-world architecture, "Scenarios",
 // `domain.add` and `domain.verify`): the add answers the domain object with its records, as the dashboard's request
 // does, and a browser's form submission is sent back to the page.
 //

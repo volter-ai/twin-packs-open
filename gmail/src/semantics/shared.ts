@@ -36,7 +36,7 @@ export const NO_ACCOUNT = '550 5.1.1 The email account that you tried to reach d
 // an address at a domain this server does not receive for: an MX relays for no one
 export const NOT_OURS = '550 5.7.1 Relaying denied. - gsmtp';
 export const TOO_BIG = '552 5.3.4 Your message exceeded Google\'s message size limits. - gsmtp';
-// no certificate on the World's side port (ADR 0032 §4: IMAP and submission, which need TLS, are later cards)
+// no certificate on the World's side port (twin-world architecture, "Moves no API call makes": IMAP and submission, which need TLS, are later cards)
 export const NO_TLS = '454 4.7.0 TLS not available - gsmtp';
 // source: spec:4.1.1.11 "command, it will return code 555."
 export const unsupported = (arg: string): string => `555 5.5.4 Unsupported option: ${arg} - gsmtp`;

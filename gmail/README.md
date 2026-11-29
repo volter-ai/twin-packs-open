@@ -1,6 +1,6 @@
 # @volter/twin-gmail
 
-Gmail, the mail half of a World's Google accounts (twin-world ADR 0032). Mail a World's application sends to an address
+Gmail, the mail half of a World's Google accounts (twin-world architecture, "Moves no API call makes"). Mail a World's application sends to an address
 at `gmail.com` reaches Gmail's receiving server, as on the real internet: the smtp relay and resend hand each message on
 through the kernel's `ctx.mail`, which routes `gmail.com` here by this pack's host rules and its `smtp` side port. The
 person reads it in Gmail's webmail at `mail.google.com`, signed in to Google, and follows its links.
@@ -8,7 +8,7 @@ person reads it in Gmail's webmail at `mail.google.com`, signed in to Google, an
 ## Use it in a World
 
 Select `gmail` beside `googleoauth`, which owns the Google accounts and Google's sign-up and sign-in. Declare the people
-in `world.json` (ADR 0033): each address at `gmail.com` is a Google account, which the generated seed signs up at
+in `world.json` (twin-world architecture, "Scenarios"): each address at `gmail.com` is a Google account, which the generated seed signs up at
 `accounts.google.com/signup`, leaving the person's World browser signed in. A walk loads that browser and opens
 `https://mail.google.com/mail/`.
 
@@ -33,4 +33,4 @@ The mailboxes are googleoauth's accounts, read through the kernel's cross-pack r
 ## Not yet
 
 The Gmail API, IMAP and submission (they need TLS on a line-protocol pack), composing and replying, labels, search, and
-other providers' domains (Workspace): later cards of ADR 0032. Gmail's dot-insensitive addresses are not modelled.
+other providers' domains (Workspace): later cards of twin-world architecture, "Moves no API call makes". Gmail's dot-insensitive addresses are not modelled.

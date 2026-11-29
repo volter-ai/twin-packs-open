@@ -60,11 +60,11 @@ world-resend serve [--port N] [--root DIR] [--read-only]
 - **Sending**:
   - `from`, `to` (at most 50), `subject` and a body are required.
   - The sender must be at a verified domain of the team, or at `resend.dev` sending only to the team owner's address and
-    Resend's testing addresses (twin-world ADR 0032 §3), across To, Cc and Bcc.
+    Resend's testing addresses (twin-world architecture, "Moves no API call makes"), across To, Cc and Bcc.
   - A batch of up to 100 is checked whole before any is sent.
   - Attachment bytes are held in blobs and retained for inbox observation. Scheduled sends (an ISO 8601 date, as Dub sends, or a natural-language offset such as `in 1 min`) wait until their time before following the ordinary delivery lifecycle; natural language naming a day or a clock time is not read.
 - **An email's life**: `queued`, then `sent` at once, when Resend hands it to each recipient's mailbox provider: over
-  SMTP, through the kernel's `ctx.mail`, to the World's twin that receives the recipient's domain (twin-world ADR 0032;
+  SMTP, through the kernel's `ctx.mail`, to the World's twin that receives the recipient's domain (twin-world architecture, "Moves no API call makes";
   a `gmail.com` address to the gmail twin, where the person reads it). Five seconds later it is `delivered`, or
   `bounced` when a recipient's server refused it (an address with no account, or a domain no twin in the World
   receives, as `.test` addresses are: a `5xx` reply), the bounce carrying the server's reply, or `delivery_delayed`
@@ -89,8 +89,8 @@ world-resend serve [--port N] [--root DIR] [--read-only]
 ## The dashboard
 
 - `resend.com/signup`: a person opens their account and its team (named for their organization) and is signed in;
-  the World's generated seed opens an organization's declared account here (ADR 0033), and the World's application
-  key then lands in that team, whose owner `resend.dev` sends to (besides Resend's testing addresses, ADR 0032 §3).
+  the World's generated seed opens an organization's declared account here (twin-world architecture, "Scenarios"), and the World's application
+  key then lands in that team, whose owner `resend.dev` sends to (besides Resend's testing addresses, twin-world architecture, "Moves no API call makes").
 - `resend.com/login`: a team member signs in.
 - `resend.com/domains`: the team's domains with their records; Add Domain, and Verify DNS Records.
 - `resend.com/emails`: the read-only Emails workspace.

@@ -7,7 +7,7 @@
 workshop dates, and a **Twenty** CRM (`crm.harbourline.be`, twentyhq/twenty at `1d561b8c73c9`). Both send mail through
 Harbourline's own relay, a Postfix submission server its operator, Wout, keeps. The relay is what this twin is: in the
 World, both applications' SMTP settings point at it, and what it accepts it hands on to each recipient's mailbox
-provider in the World (twin-world ADR 0032), where the recipient reads it; nothing leaves.
+provider in the World (twin-world architecture, "Moves no API call makes"), where the recipient reads it; nothing leaves.
 
 Every sender here is nodemailer (../journeys/demand.json): the greeting, EHLO, AUTH with the first mechanism the relay
 advertises, `MAIL FROM` with `SIZE=`, `BODY=8BITMIME` and `SMTPUTF8` when advertised, one `RCPT TO` per recipient,
