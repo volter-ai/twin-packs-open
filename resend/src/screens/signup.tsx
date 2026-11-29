@@ -1,7 +1,7 @@
 // Resend's sign-up (resend.com/signup): a person opens their account, its team (an id Resend mints, labelled for their
 // organization or for them), and is signed in. The person is the kernel's (`recordPerson`, the password kept as its hash)
 // with the team they lead; the session is the dashboard's cookie (semantics/shared.ts SESSION_COOKIE). A World's generated seed opens an
-// organization's declared account here (twin-world architecture, "Scenarios": `email`, `password`, `given_name?`, `family_name?`,
+// organization's declared account here (`email`, `password`, `given_name?`, `family_name?`,
 // `organization?`), and the deployment's key then lands in that team (semantics/doors.ts appCredentials).
 //
 //   GET  /signup   "Create a Resend account": First name, Last name, Email, Password, Team name, Create account

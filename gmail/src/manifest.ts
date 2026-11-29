@@ -1,10 +1,10 @@
-// Gmail's manifest (twin-world architecture, "Moves no API call makes"): the mail half of a Google account. A message sent to an address at gmail.com reaches
+// Gmail's manifest: the mail half of a Google account. A message sent to an address at gmail.com reaches
 // Gmail's receiving server (gmail.com's MX) over SMTP, which accepts it for an account Google holds and refuses it for
 // any other; the person reads it in Gmail's webmail at mail.google.com, signed in to Google.
 //
 // THE SURFACE is generated (./generated/surface.gen.json): RFC 5321's command-reply table, the receiving server's, served
 // on the pack's SMTP side port. The front (./semantics/around.ts) runs each command a connection's byte-stream door
-// (../stream.ts) hands it. The Gmail API, IMAP and submission are later cards (Staging).
+// (../stream.ts) hands it. The Gmail API, IMAP and submission are later cards (twin-world architecture, "Moves no API call makes", Staging).
 //
 // THE STATE is each mailbox's messages (`message`: its mailbox, its envelope, its bytes and what they parse to). The
 // mailboxes are Google's accounts: googleoauth owns them and Google's sign-in, and this pack reads them through the

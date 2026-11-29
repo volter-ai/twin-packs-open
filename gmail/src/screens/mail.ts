@@ -1,5 +1,5 @@
 // Gmail's webmail (mail.google.com/mail): the signed-in person's inbox, one message with its links, and its attachments,
-// under the person's Google session (googleoauth's SID cookie, read through the kernel's cross-pack read:oves no API call makes").
+// under the person's Google session (googleoauth's SID cookie, read through the kernel's cross-pack read: twin-world architecture, "Moves no API call makes").
 // A browser with no Google session is sent to Google's sign-in, which returns it here.
 //
 //   GET /mail, /mail/u/0/                          the inbox, newest first
