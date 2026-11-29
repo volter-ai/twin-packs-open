@@ -44,7 +44,7 @@ export async function screen(ctx: HandlerContext): Promise<Response> {
   if ((fields.password ?? '').length < 8) return form(fields, 'Your password must be at least 8 characters.', 400);
   const given = (fields.given_name ?? '').trim();
   const family = (fields.family_name ?? '').trim();
-  // the team is its own: an id Resend mints, labelled for the organization (labels may repeat, twin-world architecture, "Explicit application API endpoint and credential bindings")
+  // the team is its own: an id Resend mints, labelled for the organization (labels may repeat)
   const label = (fields.organization ?? '').trim() || given || email.slice(0, email.indexOf('@'));
   const team = ctx.mint(TEAM);
   await ctx.record(TEAM, { name: label }, team);

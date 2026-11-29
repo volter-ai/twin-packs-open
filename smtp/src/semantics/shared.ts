@@ -112,7 +112,7 @@ const UNKNOWN_MECHANISM = '504 5.5.4 Unrecognized authentication type';
  *  a relay hands it to the server of each recipient's domain, and kept as its queue keeps it: its envelope, its size and
  *  each recipient's reply (`250` delivered, `5xx` refused, a domain no twin receives refused by the kernel); its id is the
  *  queue id the 250 names. Where the twin stops: a recipient refused after the 250 gets no bounce message yet (RFC 3464;
- *  twin-world architecture, "Moves no API call makes", a later card), the reply is recorded. */
+ *  a later card), the reply is recorded. */
 export async function deliver(ctx: HandlerContext, e: { from: string; to: string[]; data: string; smtputf8: boolean; user?: string }): Promise<string> {
   const id = ctx.mint(MESSAGE).toUpperCase();
   const replies = await ctx.mail({ from: e.from, to: e.to, raw: Uint8Array.from(e.data, (c) => c.charCodeAt(0) & 0xff) });

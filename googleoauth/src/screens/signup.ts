@@ -10,7 +10,7 @@
 //
 // Where the documentation stops: Google asks for the name, the address and the password over several steps (birthday,
 // gender and recovery details among them); the twin asks for the four a World's seed declares, on one page, with the
-// field names of the generated seed's sign-up body (twin-world architecture, "Scenarios"). Phone verification is not modelled.
+// field names of the generated seed's sign-up body. Phone verification is not modelled.
 import { personOf, recordPerson, type HandlerContext } from '@volter/world-core';
 import { ACCOUNT, accountSub, accountsPage, continueTo, esc, googleSession } from '../semantics/shared.ts';
 

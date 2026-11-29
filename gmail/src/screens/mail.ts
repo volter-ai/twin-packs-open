@@ -1,5 +1,5 @@
 // Gmail's webmail (mail.google.com/mail): the signed-in person's inbox, one message with its links, and its attachments,
-// under the person's Google session (googleoauth's SID cookie, read through the kernel's cross-pack read: twin-world architecture, "Moves no API call makes").
+// under the person's Google session (googleoauth's SID cookie, read through the kernel's cross-pack read:oves no API call makes").
 // A browser with no Google session is sent to Google's sign-in, which returns it here.
 //
 //   GET /mail, /mail/u/0/                          the inbox, newest first
@@ -19,14 +19,14 @@ const esc = (v: unknown): string => String(v ?? '').replace(/[&<>"']/g, (c) => (
 type HtmlNode = Awaited<ReturnType<typeof html.parseFragment>>[number];
 type HtmlElement = Extract<HtmlNode, { type: 'element' }>;
 
-// What Gmail keeps of a received message (twin-world architecture, "Moves no API call makes"): these elements go with their content; these are kept; any other
+// What Gmail keeps of a received message: these elements go with their content; these are kept; any other
 // element is unwrapped, its children kept. Only these attributes stay, so no received class or id poses as the
 // webmail's own element.
 const DROPPED = new Set(['script', 'style', 'link', 'meta', 'base', 'title', 'head', 'iframe', 'frame', 'frameset', 'object', 'embed', 'applet', 'form', 'input', 'button', 'select', 'textarea', 'option', 'template', 'noscript', 'svg', 'math', 'video', 'audio', 'source', 'track', 'canvas']);
 const KEPT = new Set(['a', 'abbr', 'address', 'b', 'bdi', 'bdo', 'big', 'blockquote', 'br', 'caption', 'center', 'cite', 'code', 'col', 'colgroup', 'dd', 'del', 'dfn', 'div', 'dl', 'dt', 'em', 'font', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'img', 'ins', 'kbd', 'li', 'mark', 'ol', 'p', 'pre', 'q', 's', 'samp', 'small', 'span', 'strike', 'strong', 'sub', 'sup', 'table', 'tbody', 'td', 'tfoot', 'th', 'thead', 'tr', 'tt', 'u', 'ul', 'wbr']);
 const ATTRIBUTES = new Set(['href', 'src', 'alt', 'title', 'width', 'height', 'align', 'valign', 'colspan', 'rowspan', 'border', 'cellpadding', 'cellspacing', 'bgcolor', 'color', 'face', 'size', 'dir', 'lang', 'style']);
 
-/** A style attribute as Gmail keeps it (twin-world architecture, "Moves no API call makes"): without a remote load, a script or positioning, for an ordinary
+/** A style attribute as Gmail keeps it: without a remote load, a script or positioning, for an ordinary
  *  spelling. This is fidelity with Gmail, not the boundary: the message body contains whatever a style draws (BODY) and
  *  the page's CSP refuses every load, so an escaped spelling this misses stays inside the body and loads nothing. */
 const style = (value: string): string => value.split(';').map((declaration) => declaration.trim()).filter((declaration) => {
@@ -67,7 +67,7 @@ function keep(nodes: HtmlNode[]): HtmlNode[] {
   return out;
 }
 
-/** A received message's HTML as Gmail shows it (twin-world architecture, "Moves no API call makes"): sanitized on the server and shown inline in its body. */
+/** A received message's HTML as Gmail shows it: sanitized on the server and shown inline in its body. */
 async function sanitized(source: string): Promise<string> {
   return html.serialize(keep(await html.parseFragment(source)));
 }

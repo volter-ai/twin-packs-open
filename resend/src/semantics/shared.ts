@@ -53,7 +53,7 @@ export const sendingDomain = (ctx: Pick<HandlerContext, 'rowsRaw'>, team: string
   ctx.rowsRaw(DOMAIN).find((d) => d._team === team && d.name === domainOf(from) && d.status === 'verified' && d.deleted !== true);
 
 /** One of Resend's testing addresses (`delivered@`, `bounced@` or `complained@resend.dev`, each with an optional
- *  `+label`), by the outcome it simulates, else undefined (twin-world architecture, "Moves no API call makes"). */
+ *  `+label`), by the outcome it simulates, else undefined. */
 // source: https://resend.com/docs/dashboard/emails/send-test-emails "delivered@resend.dev"
 export const testingAddress = (address: unknown): 'delivered' | 'bounced' | 'complained' | undefined =>
   /^(delivered|bounced|complained)(\+[^@\s]+)?@resend\.dev$/.exec(addressOf(address))?.[1] as 'delivered' | 'bounced' | 'complained' | undefined;
@@ -175,7 +175,7 @@ export async function handOn(ctx: HandlerContext, e: Row): Promise<Reply[]> {
 export const SESSION_COOKIE = 'resend_session';
 
 /** A team, as the sign-up makes it: an id Resend mints, the team's identity every person, domain, key and email of it
- *  is bound to, and its label (the organization's name, which another team may share: twin-world architecture, "Explicit application API endpoint and credential bindings"). */
+ *  is bound to, and its label (the organization's name, which another team may share:xplicit application API endpoint and credential bindings"). */
 export const TEAM = '_team';
 
 /** The team of the person signed in to the dashboard, by its id, or undefined. */

@@ -54,7 +54,7 @@ export async function clock(ctx: HandlerContext): Promise<void> {
     const refusing = of('bounced'), delayed = of('delayed'), delivered = of('delivered');
     const state = delayed.length ? 'delivery_delayed' : refusing.length && !delivered.length ? 'bounced' : 'delivered';
     // Each recipient class is announced once, the one that moves the state last. Resend's complained@resend.dev testing
-    // address (each label, in To, Cc or Bcc) is delivered and then marks the email as spam, as a recipient does (twin-world architecture, "Moves no API call makes"): each delivered one complains right after the delivery announcement, whatever another recipient's reply. On a
+    // address (each label, in To, Cc or Bcc) is delivered and then marks the email as spam, as a recipient does: each delivered one complains right after the delivery announcement, whatever another recipient's reply. On a
     // delivered email the last complaint moves the state; beside a delayed recipient the complaints come before the
     // delay that moves it. Either way the event that moves the email's state is the latest.
     const complaining = delivered.filter((to) => testingAddress(to) === 'complained');

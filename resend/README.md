@@ -60,7 +60,7 @@ world-resend serve [--port N] [--root DIR] [--read-only]
 - **Sending**:
   - `from`, `to` (at most 50), `subject` and a body are required.
   - The sender must be at a verified domain of the team, or at `resend.dev` sending only to the team owner's address and
-    Resend's testing addresses (twin-world architecture, "Moves no API call makes"), across To, Cc and Bcc.
+    Resend's testing addresses, across To, Cc and Bcc.
   - A batch of up to 100 is checked whole before any is sent.
   - Attachment bytes are held in blobs and retained for inbox observation. Scheduled sends (an ISO 8601 date, as Dub sends, or a natural-language offset such as `in 1 min`) wait until their time before following the ordinary delivery lifecycle; natural language naming a day or a clock time is not read.
 - **An email's life**: `queued`, then `sent` at once, when Resend hands it to each recipient's mailbox provider: over
